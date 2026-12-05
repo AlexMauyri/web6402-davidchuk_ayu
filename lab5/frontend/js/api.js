@@ -1,23 +1,18 @@
+import { HttpError, InvalidResponseError, NetworkError } from "./errors.js";
+
+export { ApiError } from "./errors.js";
+
 const API_PREFIX = "/api";
 
 let csrfToken = null;
 let csrfRequest = null;
 
-export class ApiError extends Error {
-    constructor(message, { status = 0, code = "request_failed", detail = null } = {}) {
-        super(message);
-        this.name = "ApiError";
-        this.status = status;
-        this.code = code;
-        this.detail = detail;
-    }
-}
-
-function parseError(payload, status) {
+function parseError(payload, status, cause) {
     if (payload?.error) {
-        return new ApiError(payload.error.message, {
+        return new HttpError(payload.error.message, {
             status,
             code: payload.error.code,
+            cause,
         });
     }
 
@@ -25,33 +20,34 @@ function parseError(payload, status) {
         const message = payload.detail
             .map((item) => item.msg || "Проверьте данные формы")
             .join("; ");
-        return new ApiError(message, { status, code: "validation_error", detail: payload.detail });
+        return new HttpError(message, { status, code: "validation_error", detail: payload.detail, cause });
     }
 
     if (typeof payload?.detail === "string") {
-        return new ApiError(payload.detail, { status, code: "validation_error" });
+        return new HttpError(payload.detail, { status, code: "validation_error", cause });
     }
 
-    return new ApiError("Сервер не вернул подробности ошибки", {
+    return new HttpError("Сервер не вернул подробности ошибки", {
         status,
         code: "http_error",
+        cause,
     });
 }
 
 async function readPayload(response) {
     if (response.status === 204) {
-        return null;
+        return { payload: null };
     }
 
     const contentType = response.headers.get("content-type") || "";
     if (!contentType.includes("application/json")) {
-        return null;
+        return { payload: null };
     }
 
     try {
-        return await response.json();
-    } catch {
-        return null;
+        return { payload: await response.json() };
+    } catch (cause) {
+        return { payload: null, parseCause: cause };
     }
 }
 
@@ -65,25 +61,30 @@ export async function refreshCsrf() {
         cache: "no-store",
         headers: { Accept: "application/json" },
     })
+        .catch((cause) => {
+            if (cause instanceof TypeError) {
+                throw new NetworkError("Не удалось получить защитный токен. Проверьте соединение", { cause });
+            }
+            throw cause;
+        })
         .then(async (response) => {
-            const payload = await readPayload(response);
+            const { payload, parseCause } = await readPayload(response);
             if (!response.ok) {
-                throw parseError(payload, response.status);
+                throw parseError(payload, response.status, parseCause);
             }
             csrfToken = payload?.csrf_token || null;
             if (!csrfToken) {
-                throw new ApiError("Сервер не вернул CSRF-токен", { code: "csrf_missing" });
+                throw new InvalidResponseError("Сервер не вернул CSRF-токен", {
+                    status: response.status,
+                    code: "csrf_missing",
+                    cause: parseCause,
+                });
             }
             return csrfToken;
         })
         .catch((error) => {
             csrfToken = null;
-            if (error instanceof ApiError) {
-                throw error;
-            }
-            throw new ApiError("Не удалось получить защитный токен. Проверьте соединение", {
-                code: "network_error",
-            });
+            throw error;
         })
         .finally(() => {
             csrfRequest = null;
@@ -122,22 +123,21 @@ export async function apiRequest(path, { method = "GET", body = undefined, heade
     let response;
     try {
         response = await fetch(`${API_PREFIX}${path}`, request);
-    } catch {
-        throw new ApiError(isMutation
+    } catch (cause) {
+        if (!(cause instanceof TypeError)) throw cause;
+        throw new NetworkError(isMutation
             ? "Соединение прервано. Результат операции неизвестен: проверьте состояние перед повторной отправкой"
-            : "Сервер недоступен. Проверьте соединение и попробуйте снова", {
-            code: "network_error",
-        });
+            : "Сервер недоступен. Проверьте соединение и попробуйте снова", { cause });
     }
 
-    const payload = await readPayload(response);
+    const { payload, parseCause } = await readPayload(response);
     if (!response.ok) {
-        throw parseError(payload, response.status);
+        throw parseError(payload, response.status, parseCause);
     }
     if (response.status !== 204 && payload === null) {
-        throw new ApiError("Сервер вернул ответ в неожиданном формате. Проверьте состояние операции перед повторной отправкой", {
+        throw new InvalidResponseError("Сервер вернул ответ в неожиданном формате. Проверьте состояние операции перед повторной отправкой", {
             status: response.status,
-            code: "invalid_response",
+            cause: parseCause,
         });
     }
 
