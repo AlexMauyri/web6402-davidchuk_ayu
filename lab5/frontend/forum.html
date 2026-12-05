@@ -18,18 +18,18 @@
                     <img src="./images/favicon.svg" alt="Иконка TempleOS" class="logo-icon">
                     <div class="site-logo">TempleOS</div>
                 </div>
-                <div class="header-account" aria-label="Учётная запись">
+                <div class="header-account">
                     <span class="header-account__user" id="header-user" hidden></span>
                     <a class="header-account__button" id="header-login" href="auth.html">Войти</a>
                     <button class="header-account__button" id="logout-button" type="button" hidden disabled>Выйти из аккаунта</button>
-                    <p class="header-account__status" id="header-status" role="status" aria-live="polite"></p>
+                    <p class="header-account__status" id="header-status"></p>
                 </div>
             </div>
-            <nav aria-label="Основная навигация">
+            <nav>
                 <ul>
                     <li><a href="index.html">Главная</a></li>
                     <li><a href="features.html">Особенности</a></li>
-                    <li><a href="forum.html" aria-current="page">Форум</a></li>
+                    <li><a href="forum.html">Форум</a></li>
                     <li><a href="table.html">Сравнение</a></li>
                     <li><a href="materials.html">Материалы</a></li>
                     <li><a href="https://templeos.org" target="_blank" rel="noopener noreferrer">Официальный архив [templeos.org]</a></li>
@@ -43,12 +43,12 @@
         <p id="forum-description">Обсуждения TempleOS, HolyC и наследия Терри Дэвиса.</p>
         <noscript><p class="retro-border">Для загрузки тем и комментариев необходимо включить JavaScript.</p></noscript>
         <p><a id="threads-link" href="forum.html" hidden>К списку тем</a></p>
-        <p id="forum-status" class="forum__status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="forum-status" class="forum__status"></p>
         <button id="forum-retry" class="forum__button" type="button" hidden>Повторить загрузку</button>
 
         <div id="forum-actions" class="forum__actions"></div>
-        <p id="forum-account-status" role="status"></p>
-        <section id="editor-panel" class="retro-border" aria-labelledby="editor-title" hidden>
+        <p id="forum-account-status"></p>
+        <section id="editor-panel" class="retro-border" hidden>
             <h2 id="editor-title">Новая тема</h2>
             <form id="post-form" class="forum-form">
                 <fieldset id="post-fields" class="forum-form__fields">
@@ -69,18 +69,18 @@
             </form>
         </section>
 
-        <section id="threads-panel" aria-label="Темы форума" hidden>
+        <section id="threads-panel" hidden>
             <ul id="thread-list" class="forum__threads"></ul>
-            <nav id="threads-pagination" class="forum__pagination" aria-label="Страницы тем"></nav>
+            <nav id="threads-pagination" class="forum__pagination"></nav>
         </section>
 
-        <section id="thread-panel" aria-label="Обсуждение" hidden>
+        <section id="thread-panel" hidden>
             <article id="thread-content" class="forum__post retro-border"></article>
-            <section aria-labelledby="comments-title">
+            <section>
                 <h2 id="comments-title">Комментарии</h2>
-                <p id="comments-status" role="status"></p>
+                <p id="comments-status"></p>
                 <ol id="comment-list" class="forum__comments"></ol>
-                <nav id="comments-pagination" class="forum__pagination" aria-label="Страницы комментариев"></nav>
+                <nav id="comments-pagination" class="forum__pagination"></nav>
             </section>
         </section>
     </main>

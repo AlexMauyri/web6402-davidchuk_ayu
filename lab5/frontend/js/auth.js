@@ -32,7 +32,6 @@ function render() {
     logoutButton.hidden = !currentUser;
     panel.hidden = Boolean(currentUser);
     retryButton.hidden = ready || busy;
-    form.setAttribute("aria-busy", String(busy));
     window.dispatchEvent(new CustomEvent("auth:state", {
         detail: { user: currentUser, busy: busy || !ready },
     }));

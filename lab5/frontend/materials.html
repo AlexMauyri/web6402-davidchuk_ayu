@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/materials.css">
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <script type="module" src="./js/materials.js"></script>
 </head>
 <body class="materials-page">
     <header id="main-header">
@@ -16,17 +17,17 @@
                     <img src="./images/favicon.svg" alt="Иконка TempleOS" class="logo-icon">
                     <div class="site-logo">TempleOS</div>
                 </div>
-                <div class="header-account" aria-label="Учётная запись">
+                <div class="header-account">
                     <a class="header-account__button" href="auth.html">Войти</a>
                 </div>
             </div>
-            <nav aria-label="Основная навигация">
+            <nav>
                 <ul>
                     <li><a href="index.html">Главная</a></li>
                     <li><a href="features.html">Особенности</a></li>
                     <li><a href="forum.html">Форум</a></li>
                     <li><a href="table.html">Сравнение</a></li>
-                    <li><a href="materials.html" aria-current="page">Материалы</a></li>
+                    <li><a href="materials.html" class="materials-nav__current">Материалы</a></li>
                     <li><a href="https://templeos.org" target="_blank" rel="noopener noreferrer">Официальный архив [templeos.org]</a></li>
                 </ul>
             </nav>
@@ -37,14 +38,15 @@
         <h1>Материалы сообщества</h1>
         <p class="materials__intro">Архивы, исходный код и статьи для знакомства с TempleOS и HolyC. Здесь можно найти материал для изучения и предложить свою ссылку.</p>
 
-        <section aria-labelledby="resources-title">
+        <section>
             <h2 id="resources-title">Что почитать и посмотреть</h2>
             <div class="materials__toolbar">
                 <button id="refresh-resources" class="materials__button" type="button" disabled>Обновить материалы</button>
                 <p class="materials__updated">Последнее обновление: <span id="resources-updated">ещё не выполнялось</span></p>
             </div>
-            <div class="materials__table-wrapper" role="region" aria-labelledby="resources-caption" tabindex="0">
-                <table id="resources-table" aria-busy="false">
+            <p id="resources-status" class="materials__status">Для загрузки материалов необходимо включить JavaScript. Автоматическое обновление выполняется каждые 5 минут после завершения запроса.</p>
+            <div class="materials__table-wrapper" tabindex="0">
+                <table id="resources-table">
                     <caption id="resources-caption">Ссылки для изучения TempleOS</caption>
                     <thead>
                         <tr>
@@ -60,35 +62,35 @@
             </div>
         </section>
 
-        <section aria-labelledby="suggestion-title">
+        <section>
             <h2 id="suggestion-title">Предложить материал</h2>
             <p id="suggestion-description">Укажите ссылку и расскажите, чем она полезна для изучения TempleOS. Все поля обязательны. Не отправляйте пароли и другие конфиденциальные данные.</p>
-            <form id="suggestion-form" class="materials-form" method="post" action="/mock-api/suggestions" aria-describedby="suggestion-description" aria-busy="false">
+            <form id="suggestion-form" class="materials-form" method="post" action="/mock-api/suggestions">
                 <fieldset id="suggestion-fields" class="materials-form__fields" disabled>
                     <legend>Данные материала</legend>
                     <div class="materials-form__field">
                         <label for="suggestion-author">Ваше имя</label>
-                        <input id="suggestion-author" name="author" type="text" autocomplete="name" minlength="2" maxlength="50" required aria-describedby="author-hint author-error">
+                        <input id="suggestion-author" name="author" type="text" autocomplete="name" minlength="2" maxlength="50" required>
                         <p id="author-hint" class="materials-form__hint">От 2 до 50 символов. Можно использовать псевдоним.</p>
-                        <p id="author-error" class="materials-form__error" aria-live="polite"></p>
+                        <p id="author-error" class="materials-form__error"></p>
                     </div>
                     <div class="materials-form__field">
                         <label for="suggestion-title-input">Название материала</label>
-                        <input id="suggestion-title-input" name="title" type="text" minlength="3" maxlength="100" required aria-describedby="title-hint title-error">
+                        <input id="suggestion-title-input" name="title" type="text" minlength="3" maxlength="100" required>
                         <p id="title-hint" class="materials-form__hint">От 3 до 100 символов: название статьи, архива или проекта.</p>
-                        <p id="title-error" class="materials-form__error" aria-live="polite"></p>
+                        <p id="title-error" class="materials-form__error"></p>
                     </div>
                     <div class="materials-form__field">
                         <label for="suggestion-url">Ссылка</label>
-                        <input id="suggestion-url" name="url" type="url" inputmode="url" placeholder="https://templeos.org/" required aria-describedby="url-hint url-error">
+                        <input id="suggestion-url" name="url" type="url" inputmode="url" placeholder="https://templeos.org/" required>
                         <p id="url-hint" class="materials-form__hint">Полный адрес, начинающийся с https:// или http://.</p>
-                        <p id="url-error" class="materials-form__error" aria-live="polite"></p>
+                        <p id="url-error" class="materials-form__error"></p>
                     </div>
                     <div class="materials-form__field">
                         <label for="suggestion-description-input">Чем полезен материал</label>
-                        <textarea id="suggestion-description-input" name="description" rows="5" minlength="10" maxlength="1000" required aria-describedby="description-hint description-error"></textarea>
+                        <textarea id="suggestion-description-input" name="description" rows="5" minlength="10" maxlength="1000" required></textarea>
                         <p id="description-hint" class="materials-form__hint">От 10 до 1000 символов: о чём материал и кому он пригодится.</p>
-                        <p id="description-error" class="materials-form__error" aria-live="polite"></p>
+                        <p id="description-error" class="materials-form__error"></p>
                     </div>
                     <button id="submit-suggestion" class="materials__button" type="submit">Отправить предложение</button>
                 </fieldset>
