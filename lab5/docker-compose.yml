@@ -131,6 +131,31 @@ services:
       start_period: 15s
     stop_grace_period: 35s
 
+  mock-server:
+    build:
+      context: ./mock-json-server
+      dockerfile: Dockerfile
+    command: ["node", "./bin/index.js", "/usr/src/app/data.json", "--host=0.0.0.0", "--port=3000"]
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./mock-data.json:/usr/src/app/data.json:ro
+    networks:
+      - frontend
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/resources', {signal: AbortSignal.timeout(4000)}).then(r => {if (!r.ok) process.exit(1);}).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
   nginx:
     image: nginx:1.27-alpine
     container_name: nginx
@@ -160,6 +185,8 @@ services:
       - backend
     depends_on:
       backend:
+        condition: service_healthy
+      mock-server:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "service", "nginx", "status"]

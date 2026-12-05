@@ -1,0 +1,38 @@
+{
+  "/resources": {
+    "get": {
+      "data": [
+        {
+          "id": 1,
+          "title": "Официальный архив TempleOS",
+          "category": "Архив",
+          "url": "https://templeos.org/"
+        },
+        {
+          "id": 2,
+          "title": "Исходный код TempleOS",
+          "category": "Исходный код",
+          "url": "https://github.com/cia-foundation/TempleOS"
+        },
+        {
+          "id": 3,
+          "title": "Обзор системы TempleOS",
+          "category": "Обзор",
+          "url": "https://en.wikipedia.org/wiki/TempleOS"
+        },
+        {
+          "id": 4,
+          "title": "Язык программирования HolyC",
+          "category": "Программирование",
+          "url": "https://en.wikipedia.org/wiki/HolyC"
+        }
+      ]
+    }
+  },
+  "/suggestions": {
+    "post": {
+      "accepted": true,
+      "message": "Mock-сервер принял запрос; данные не сохраняются."
+    }
+  }
+}
