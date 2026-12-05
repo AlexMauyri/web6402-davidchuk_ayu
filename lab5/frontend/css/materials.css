@@ -110,6 +110,11 @@
     display: none;
 }
 
+.materials-form .materials-form__input--invalid {
+    border-style: dashed;
+    border-width: 3px;
+}
+
 .materials__button {
     max-width: 100%;
     padding: 8px 14px;
@@ -132,8 +137,11 @@
     opacity: 0.6;
 }
 
-.materials input:focus-visible,
-.materials textarea:focus-visible,
+.materials-form input:focus,
+.materials-form textarea:focus {
+    outline: none;
+}
+
 .materials button:focus-visible,
 .materials__table-wrapper:focus-visible {
     outline: 3px dashed var(--tos-black);

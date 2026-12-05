@@ -52,6 +52,14 @@ export async function mockRequest(path, { method = "GET", body, signal } = {}) {
     }
 }
 
+export async function submitSuggestion(data) {
+    const payload = await mockRequest("/suggestions", { method: "POST", body: data });
+    if (payload?.accepted !== true || typeof payload.message !== "string" || !payload.message.trim()) {
+        throw new Error("Mock-сервер не вернул ожидаемое подтверждение отправки.");
+    }
+    return payload;
+}
+
 export async function getResources({ signal } = {}) {
     const payload = await mockRequest("/resources", { signal });
     if (!Array.isArray(payload?.data)) {
