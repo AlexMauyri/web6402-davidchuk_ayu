@@ -1,0 +1,136 @@
+.materials__intro {
+    max-width: 72ch;
+}
+
+.materials-page nav a[aria-current="page"] {
+    background-color: var(--tos-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.materials__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-bottom: 12px;
+}
+
+.materials__updated {
+    margin: 0;
+}
+
+.materials__table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.materials table {
+    min-width: 440px;
+    margin-top: 0;
+    text-align: left;
+}
+
+.materials caption {
+    padding: 8px 0;
+    text-align: left;
+    font-weight: bold;
+}
+
+.materials td {
+    overflow-wrap: anywhere;
+}
+
+.materials-form {
+    max-width: 720px;
+}
+
+.materials-form__fields {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.materials-form legend {
+    margin-bottom: 16px;
+    padding: 0;
+    font-weight: bold;
+}
+
+.materials-form__field {
+    margin-bottom: 24px;
+}
+
+.materials-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.materials-form input,
+.materials-form textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 2px solid var(--tos-black);
+    border-radius: 0;
+    background-color: var(--tos-white);
+    color: var(--tos-black);
+    font: inherit;
+}
+
+.materials-form textarea {
+    resize: vertical;
+}
+
+.materials-form__hint {
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+}
+
+.materials-form__error {
+    margin: 6px 0 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.materials-form__error:empty {
+    display: none;
+}
+
+.materials-form [aria-invalid="true"] {
+    border-style: dashed;
+    border-width: 3px;
+}
+
+.materials__button {
+    max-width: 100%;
+    padding: 8px 14px;
+    border: 2px solid var(--tos-black);
+    border-radius: 0;
+    background-color: var(--tos-white);
+    color: var(--tos-black);
+    font: inherit;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.materials__button:hover:not(:disabled) {
+    background-color: var(--tos-accent);
+}
+
+.materials__button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.materials input:focus-visible,
+.materials textarea:focus-visible,
+.materials button:focus-visible,
+.materials__table-wrapper:focus-visible {
+    outline: 3px dashed var(--tos-black);
+    outline-offset: 3px;
+}

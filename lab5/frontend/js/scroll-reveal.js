@@ -1,7 +1,7 @@
 const targets = Array.from(document.querySelectorAll([
     "main h1", "main h2", "main h3", "main p",
     "main .image-wrapper", "main .logo-hero-wrapper",
-    "main .timeline__item", "footer > .container",
+    "main .timeline__item",
 ].join(", ")));
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
